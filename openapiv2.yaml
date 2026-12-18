@@ -477,6 +477,40 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      add_ons_config:
+                        email:
+                          comment:
+                            en: Enter your e-mail
+                            ru: Введите Ваш e-mail
+                          example: someone@example.com
+                          label:
+                            en: E-mail
+                            ru: Электронная почта
+                          regex: ^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$
+                      payer_price: 227.56
+                      paymethod_id: 4
+                      paymethod_name: wallet_method
+                      ps_currency: 840
+                      info: {}
+                      manual:
+                        en: Please enter your email we will use it to send you a billing statement
+                        ru: Пожалуйста укажите свой email, мы вышлем на него квитанцию об оплате
+                      warning: {}
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -538,6 +572,28 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      data:
+                        MD: 4a9f8b2c6d1e0f7a3b5c8d2e9f0a1b3c
+                        PaReq: 7xR2wM9qL1vK5bN4pZ8cC3fG6hJ0oO1iI3sD5aA7eE9tT2yY4uU6rR8wW0qQ2mM4nN6bB8vV0cC2xX4zZ6lL8kK0jJ2hH4gG6fF8dD0sS2aA4pP6oO8iI0uU2yY4tT6rR8eE0wW2qQ4mM6nN8bB0vV2cC4xX6zZ8lL0kK2jJ4hH6gG8fF0dD2sS4aA6pP8oO0iI2uU4yY6tT8rR0eE2wW4qQ6mM8nN0bB2vV4cC6xX8zZ0lL2kK4jJ6hH8gG0fF2dD4sS6aA8pP0oO2iI4uU6yY8tT0rR2eE4wW6qQ8mM0nN2bB4vV6cC8xX0zZ2lL4kK6jJ8hH0gG2fF4dD6sS8aA0pP2oO4iI6uU8yY0tT2rR4eE6wW8qQ0mM2nN4bB6vV8cC0xX2zZ4lL6kK8jJ0hH2gG4fF6dD8sS0aA2pP4oO6iI8uU0yY2tT4rR6eE8wW0qQ2mM4nN6bB8vV0cC2xX
+                        TermUrl: https://test-api.domain.com/v1/invoice/finish3ds/4a9f8b2c6d1e0f7a3b5c8d2e9f0a1b3c
+                      id: 340198
+                      method: POST
+                      url: https://test-checkout.domain.com/form/
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Invoice has been successfully issued
@@ -558,8 +614,8 @@ paths:
                 - $ref: '#/components/schemas/InvoiceCreateCard.v1'
                 - $ref: '#/components/schemas/InvoiceCreateIndonesia.v1'
             examples:
-              Bank card payment:
-                summary: 'Scenario: Bank card payment'
+              Invoice issue with bank card:
+                summary: Invoice issue with bank card
                 value:
                   shop_id: 1520
                   shop_order_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
@@ -590,8 +646,8 @@ paths:
                     browser_tz: "-60"
                     browser_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
                     challenge_window_size: "05"
-              Indonesia payment:
-                summary: 'Scenario: Indonesia payment'
+              Invoice issue for Indonesia:
+                summary: Invoice issue for Indonesia
                 value:
                   shop_id: 1520
                   shop_order_id: 7c1f0b2e-9d3a-4f8b-a1c5-3e2d4f6a8b90
@@ -602,6 +658,21 @@ paths:
                   phone_number: 812-0177-20566
                   email: user@gmail.com
                   expires_at: '2026-06-01T00:00:00Z'
+              Invoice issue with payment token:
+                summary: Invoice issue with payment token
+                value:
+                  shop_id: 202203
+                  shop_order_id: 389d4f2c-46b9-4164-bcc4-fbd51e00d445
+                  amount: '105.45'
+                  currency: 840
+                  payway: payway_usd
+                  description: Description of example invoice
+                  failed_url: https://example.com/status/failed/
+                  success_url: https://example.com/status/success/
+                  callback_url: https://example.com/status/callback/
+                  callback_rejected_url: https://example.com/status/rejected/
+                  return_url: https://example.com/
+                  payment_token: 35243b50-6d95-4239-bb0a-0f058e711742
       tags:
         - invoice-create
       description: |
@@ -710,6 +781,52 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      shop_order_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
+                      shop_id: 1520
+                      status: 2
+                      payment_id: 12
+                      ps_data: '{"ps_payer_account": "412103XXXXXX7701", "bill_id": "7766", "amount": "190.99", "status": "success"}'
+                      ps_currency: 840
+                      payway: <string>
+                      description: Invoice for shop_id=1520
+                      created: '2026-05-24T16:35:42'
+                      updated: '2026-04-21T20:09:02'
+                      processed: '2026-05-24T16:35:42'
+                      shop_currency: 840
+                      shop_amount: 359.01
+                      client_price: 365
+                      error_code: 0
+                      shop_refund: 104
+                      settlement_currency: 840
+                      settlement_rate: null
+                      expires_at: '2026-01-01T03:00:00+03:00'
+                      is_unique: true
+                      payment_token:
+                        token: 980fba62-94d9-4489-bf4c-75b43eecf134
+                        status: SUCCESS
+                        expires_at: '2026-04-21T20:07:02'
+                        account: 412103XXXXXX7701
+                        card_info:
+                          issuing_country: GBR
+                          issuing_bank: Example Bank
+                          payment_system: MASTERCARD
+                          funding_source: DEBIT
+                          payment_system_product: PLATINUM
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -738,6 +855,28 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      data:
+                        MD: 4a9f8b2c6d1e0f7a3b5c8d2e9f0a1b3c
+                        PaReq: 7xR2wM9qL1vK5bN4pZ8cC3fG6hJ0oO1iI3sD5aA7eE9tT2yY4uU6rR8wW0qQ2mM4nN6bB8vV0cC2xX4zZ6lL8kK0jJ2hH4gG6fF8dD0sS2aA4pP6oO8iI0uU2yY4tT6rR8eE0wW2qQ4mM6nN8bB0vV2cC4xX6zZ8lL0kK2jJ4hH6gG8fF0dD2sS4aA6pP8oO0iI2uU4yY6tT8rR0eE2wW4qQ6mM8nN0bB2vV4cC6xX8zZ0lL2kK4jJ6hH8gG0fF2dD4sS6aA8pP0oO2iI4uU6yY8tT0rR2eE4wW6qQ8mM0nN2bB4vV6cC8xX0zZ2lL4kK6jJ8hH0gG2fF4dD6sS8aA0pP2oO4iI6uU8yY0tT2rR4eE6wW8qQ0mM2nN4bB6vV8cC0xX2zZ4lL6kK8jJ0hH2gG4fF6dD8sS0aA2pP4oO6iI8uU0yY2tT4rR6eE8wW0qQ2mM4nN6bB8vV0cC2xX
+                        TermUrl: https://test-api.domain.com/v1/invoice/finish3ds/4a9f8b2c6d1e0f7a3b5c8d2e9f0a1b3c
+                      id: 340198
+                      method: POST
+                      url: https://test-checkout.domain.com/form/
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -795,6 +934,39 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      shop_order_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
+                      shop_id: 1520
+                      status: 2
+                      payment_id: 12
+                      ps_data: '{"ps_payer_account": "412103XXXXXX7701", "bill_id": "7766", "amount": "190.99", "status": "success"}'
+                      ps_currency: 840
+                      payway: <string>
+                      description: Invoice for shop_id=1520
+                      created: '2026-05-24T16:35:42'
+                      updated: '2026-04-21T20:09:02'
+                      processed: '2026-04-21T20:09:03'
+                      shop_currency: 840
+                      shop_amount: 359.01
+                      client_price: 365
+                      error_code: 0
+                      shop_refund: 104
+                      settlement_currency: 840
+                      settlement_rate: null
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Funds have been successfully withdrawn
@@ -836,6 +1008,39 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      shop_order_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
+                      shop_id: 1520
+                      status: 2
+                      payment_id: 12
+                      ps_data: '{"ps_payer_account": "412103XXXXXX7701", "bill_id": "7766", "amount": "190.99", "status": "success"}'
+                      ps_currency: 840
+                      payway: <string>
+                      description: Invoice for shop_id=1520
+                      created: '2026-05-24T16:35:42'
+                      updated: '2026-04-21T20:09:02'
+                      processed: '2026-04-21T20:09:03'
+                      shop_currency: 840
+                      shop_amount: 359.01
+                      client_price: 365
+                      error_code: 0
+                      shop_refund: 104
+                      settlement_currency: 840
+                      settlement_rate: null
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Funds have been unhold successfully
@@ -892,6 +1097,45 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                    - id: 15
+                      name: card_payment_usd
+                      rating: 1
+                      payways:
+                      - alias: payway_card_usd_example
+                        currency: 840
+                        min_amount: 100
+                        max_amount: 1000000
+                        fee_config:
+                          percent: 3.8
+                          fix: 1.4
+                        is_active: 'true'
+                        add_ons_config:
+                          phone:
+                            comment:
+                              en: Enter your phone number in international format without «+»
+                            example: '150010000097'
+                            label:
+                              en: 'Phone number:'
+                            prefix: +
+                            regex: ^(91|994|82|372|375|374|44|998|972|66|90|81|1|507|7|77|380|371|370|996|9955|992|373|84)[0-9]{6,14}$
+                        id: 99
+                        fee_part_config:
+                          percent_part: 0.05
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 $ref: '#/components/schemas/ShopInputConfigResponse.v1'
       tags:
@@ -925,6 +1169,32 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      shop_refund_id: dc4ad503-d97a-4fec-adeb-ba51d43a7191
+                      status: SUCCESS
+                      invoice_id: 108744
+                      amount: '95.50'
+                      currency: USD
+                      error_code: 0
+                      created_at: '2026-05-24T16:35:42'
+                      processed_at: '2026-04-21T20:08:02'
+                      settlement_amount: '95.50'
+                      settlement_currency: USD
+                      settlement_rate: null
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: The refund was successfully created
@@ -965,6 +1235,32 @@ paths:
           x-summary: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                    - shop_refund_id: dc4ad503-d97a-4fec-adeb-ba51d43a7191
+                      status: SUCCESS
+                      invoice_id: 108744
+                      amount: '95.50'
+                      currency: USD
+                      error_code: 0
+                      created_at: '2026-05-24T16:35:42'
+                      processed_at: '2026-04-21T20:08:02'
+                      settlement_amount: '95.50'
+                      settlement_currency: USD
+                      settlement_rate: null
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Refund is successfully created
@@ -989,6 +1285,29 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      account_info_config:
+                        account:
+                          regex: \d{9,15}$
+                          title: 'Account number, for example: 150010000097'
+                      payee_receive: 150
+                      ps_currency: 840
+                      shop_currency: 840
+                      shop_write_off: '160'
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -1044,6 +1363,26 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      account_info:
+                        first_name: Adam
+                        last_name: Smith
+                      result: true
+                      provider_status: 1
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -1089,6 +1428,35 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      id: 123
+                      balance: 123
+                      payee_receive: 123
+                      ps_currency: 840
+                      shop_currency: 840
+                      shop_payment_id: <string>
+                      shop_write_off: 123
+                      status: 2
+                      redirect_info:
+                        data:
+                          key1: example_1
+                          key2: example_2
+                        method: POST
+                        url: https://test-checkout.domain.com/form/
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -1175,6 +1543,31 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      id: 123
+                      status: 2
+                      ps_currency: 840
+                      shop_currency: 840
+                      payee_receive: 1
+                      shop_write_off: 1
+                      shop_payment_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
+                      error_code: 0
+                      rrn: c16d5ef3-540e-42c3-b172-bb4f15a92f31
+                      bank_transaction_id: 5aa56edd-b8c0-417b-ad9d-2cd42693e7c0
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -1212,6 +1605,31 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      id: 123
+                      status: 2
+                      ps_currency: 840
+                      shop_currency: 840
+                      payee_receive: 1
+                      shop_write_off: 1
+                      shop_payment_id: 5b0efa8a-153b-4421-abac-2aba4d772a86
+                      error_code: 0
+                      rrn: c16d5ef3-540e-42c3-b172-bb4f15a92f31
+                      bank_transaction_id: 5aa56edd-b8c0-417b-ad9d-2cd42693e7c0
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
@@ -1255,6 +1673,37 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                    - id: 15
+                      name: card_payment_usd
+                      rating: 1
+                      payways:
+                      - alias: payway_card_usd_example
+                        currency: 840
+                        min_amount: 100
+                        max_amount: 1000000
+                        fee_config:
+                          percent: 3.8
+                          fix: 1.4
+                        account_info_config:
+                          account:
+                            regex: \d{9,15}$
+                            title: 'Account number, for example: 150010000097'
+                        paysystem_data: {}
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 $ref: '#/components/schemas/ShopOutputConfigResponse.v1'
       tags:
@@ -1284,6 +1733,27 @@ paths:
           description: OK
           content:
             application/json:
+              examples:
+                Successful response:
+                  summary: Successful response
+                  value:
+                    result: true
+                    message: Ok
+                    error_code: 0
+                    data:
+                      shop_id: 1520
+                      balances:
+                      - currency: 840
+                        available: 100.3
+                        hold: 0
+                        frozen: 574190.63
+                Error response:
+                  summary: Error response
+                  value:
+                    result: false
+                    message: Shop (id = 505) is not active
+                    error_code: 12
+                    data: null
               schema:
                 oneOf:
                   - title: Successful response
